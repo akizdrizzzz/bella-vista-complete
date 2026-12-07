@@ -1,0 +1,34 @@
+# Environment & Secret Credentials
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# PHP Composer & Node Dependencies
+/vendor/
+/node_modules/
+
+# Docker Local Data & Overrides
+docker-compose.override.yml
+dbdata/
+mysql-data/
+
+# User Uploaded Files (para hindi ma-upload ang test photos/receipts)
+uploads/*
+!uploads/.gitkeep
+
+# Logs & Temporary Files
+*.log
+*.tmp
+*.cache
+.phpunit.result.cache
+
+# OS & Editor Files (Windows / VS Code)
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+config/mail.php

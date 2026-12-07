@@ -1,0 +1,27 @@
+# Clean URLs: /rooms, /events/reserve, /find-booking ... map to the PHP files. The .php links also keep working.
+RewriteEngine On
+RewriteRule ^events/reserve/?$ events.php [L,QSA]
+# Staff portal: /admin -> dashboard, /admin/reservations -> admin/reservations.php (files starting with _ are internal)
+RewriteRule ^admin/?$ admin/dashboard.php [L]
+RewriteCond %{DOCUMENT_ROOT}/admin/$1.php -f
+RewriteRule ^admin/([A-Za-z0-9-][A-Za-z0-9_-]*)/?$ admin/$1.php [L,QSA]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.php -f
+RewriteRule ^([A-Za-z0-9_-]+)/?$ $1.php [L,QSA]
+# keep private files private
+<FilesMatch "^(\.env.*|Dockerfile|docker-compose\.yml|.*\.sql|README\.md)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^_.*\.php$">
+  Require all denied
+</FilesMatch>
+# Allow proof-of-payment screenshots up to 5 MB (PHP's default upload limit is only 2 MB)
+<IfModule mod_php.c>
+  php_value upload_max_filesize 6M
+  php_value post_max_size 8M
+</IfModule>
+<IfModule mod_php8.c>
+  php_value upload_max_filesize 6M
+  php_value post_max_size 8M
+</IfModule>

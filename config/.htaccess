@@ -1,0 +1,2 @@
+# This folder holds your Gmail App Password: never serve it over the web.
+Require all denied
